@@ -1,0 +1,21 @@
+{
+  "name": "memwyre",
+  "version": "1.1.0",
+  "description": "Persistent autonomous memory, direct prompt recall, remote MCP tools, and redacted session lifecycle hooks for Claude Code.",
+  "author": {
+    "name": "Memwyre",
+    "email": "support@memwyre.tech",
+    "url": "https://memwyre.tech"
+  },
+  "homepage": "https://memwyre.tech",
+  "repository": "https://github.com/memwyre-labs/claude-code-memwyre",
+  "license": "Apache-2.0",
+  "keywords": [
+    "memory",
+    "knowledge-base",
+    "mcp",
+    "persistent-memory",
+    "context",
+    "rag"
+  ]
+}

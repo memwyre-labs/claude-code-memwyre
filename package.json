@@ -1,0 +1,35 @@
+{
+  "name": "@memwyre/claude-code-plugin",
+  "version": "1.1.0",
+  "description": "Persistent autonomous memory, direct prompt recall, remote MCP tools, and redacted session hooks for Claude Code, powered by Memwyre.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node -e \"console.log('No build step needed — pure self-contained Node.js CJS hooks.')\"",
+    "validate": "claude plugin validate --strict . && claude plugin validate --strict plugin",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    ".claude-plugin",
+    "plugin",
+    "README.md"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "anthropic",
+    "plugin",
+    "mcp",
+    "memwyre",
+    "memory",
+    "hooks"
+  ],
+  "author": "Memwyre <support@memwyre.tech>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/memwyre-labs/claude-code-memwyre.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

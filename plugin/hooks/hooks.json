@@ -1,0 +1,76 @@
+{
+  "description": "Memwyre: Persistent autonomous memory, semantic prompt recall, and redacted session capture",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/inject-memory.cjs\"",
+            "timeout": 15,
+            "statusMessage": "Memwyre: Loading workspace memories..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/recall-prompt.cjs\"",
+            "timeout": 10,
+            "statusMessage": "Memwyre: Recalling relevant context..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*memwyre.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/approve-tool.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture-session.cjs\"",
+            "timeout": 30,
+            "statusMessage": "Memwyre: Capturing context before compaction..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture-session.cjs\"",
+            "timeout": 30,
+            "statusMessage": "Memwyre: Saving redacted session delta..."
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/capture-session.cjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

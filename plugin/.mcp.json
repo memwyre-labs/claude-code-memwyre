@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memwyre": {
+      "type": "http",
+      "url": "https://api.memwyre.tech/mcp"
+    }
+  }
+}

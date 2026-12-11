@@ -1,0 +1,36 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "memwyre-plugins",
+  "owner": {
+    "name": "Memwyre",
+    "email": "support@memwyre.tech"
+  },
+  "metadata": {
+    "description": "Official Memwyre persistent memory plugins for Claude Code",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "memwyre",
+      "source": "./plugin",
+      "description": "Persistent autonomous memory, direct prompt recall, remote MCP tools, and redacted session lifecycle hooks across Claude Code sessions.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Memwyre",
+        "email": "support@memwyre.tech"
+      },
+      "homepage": "https://memwyre.tech",
+      "repository": "https://github.com/memwyre-labs/claude-code-memwyre",
+      "license": "Apache-2.0",
+      "category": "productivity",
+      "keywords": [
+        "memory",
+        "knowledge-base",
+        "mcp",
+        "persistent-memory",
+        "context",
+        "rag"
+      ]
+    }
+  ]
+}
